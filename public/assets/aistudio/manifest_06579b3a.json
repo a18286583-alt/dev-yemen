@@ -1,0 +1,12 @@
+{
+  "name": "خزنة ISO V1 - مستودع عالم التقنية",
+  "short_name": "خزنة ISO V1",
+  "description": "مستودع شخصي أوفلاين للمشاريع والنماذج والبرامج وحزم ISO.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#0c101b",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}

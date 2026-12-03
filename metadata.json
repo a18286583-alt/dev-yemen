@@ -1,0 +1,6 @@
+{
+  "name": "خزنة ISO V2 | مستودع عالم التقنية",
+  "description": "مستودع شخصي أوفلاين متكامل للمشاريع ونماذج الذكاء الاصطناعي والبرامج وحزم ISO ومختبر الأفكار والمنتدى التقني.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

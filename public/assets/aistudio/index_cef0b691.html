@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خزنة ISO V1 | مستودع عالم التقنية</title>
+    <meta name="theme-color" content="#0c101b" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="tech-loading-screen" id="techLoadingScreen" role="status" aria-label="جارٍ تهيئة مستودع عالم التقنية">
+      <div class="loading-grid" aria-hidden="true"></div>
+      <div class="loading-horizon" aria-hidden="true"><span></span></div>
+      <div class="loading-orb" aria-hidden="true">
+        <div class="loading-orb-core">
+          <span class="loading-glyph">V</span>
+        </div>
+        <div class="loading-earth" aria-hidden="true">
+          <div class="earth-atmosphere"></div>
+          <div class="earth-grid earth-grid-horizontal"></div>
+          <div class="earth-grid earth-grid-vertical"></div>
+          <div class="earth-land land-one"></div>
+          <div class="earth-land land-two"></div>
+          <div class="earth-land land-three"></div>
+          <div class="earth-light earth-light-one"></div>
+          <div class="earth-light earth-light-two"></div>
+          <div class="earth-light earth-light-three"></div>
+          <div class="earth-node node-one"></div>
+          <div class="earth-node node-two"></div>
+          <div class="earth-node node-three"></div>
+        </div>
+        <span class="loading-ring ring-one"></span>
+        <span class="loading-ring ring-two"></span>
+        <span class="loading-ring ring-three"></span>
+        <span class="loading-satellite satellite-one"></span>
+        <span class="loading-satellite satellite-two"></span>
+        <span class="data-arc arc-one"></span>
+        <span class="data-arc arc-two"></span>
+        <span class="data-arc arc-three"></span>
+      </div>
+      <div class="loading-copy">
+        <div class="loading-kicker"><span></span> ISO VAULT SYSTEM • V1 <span></span></div>
+        <h2>مرحبًا بك في <strong>مستودع عالم التقنية</strong></h2>
+        <p id="loadingStatusText">تهيئة الخزنة الرقمية المحلية...</p>
+      </div>
+      <div class="loading-progress-wrap" aria-hidden="true">
+        <div class="loading-progress-meta">
+          <span>جارٍ تحميل النظام</span>
+          <strong id="loadingPercent">0%</strong>
+        </div>
+        <div class="loading-progress-track"><div class="loading-progress-bar" id="loadingProgressBar"></div></div>
+      </div>
+      <div class="loading-code-lines" aria-hidden="true">
+        <span>VAULT://LOCAL/BOOT</span>
+        <span>SHA-256 READY</span>
+        <span>INDEXING: 100%</span>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-disc" aria-hidden="true">
+            <span class="disc-ring"></span>
+            <span class="disc-core"></span>
+          </div>
+          <div class="brand-text">
+            <strong>خزنة ISO V1</strong>
+            <span>VaultISO V1 • مستودع عالم التقنية</span>
+          </div>
+          <button class="icon-btn mobile-close" id="mobileCloseBtn" type="button" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
+        <nav class="nav" aria-label="القائمة الرئيسية">
+          <div class="nav-group-label">المركز الرئيسي</div>
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+            <span>لوحة التحكم</span>
+          </button>
+          <button class="nav-item" type="button" data-view="catalog">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>الكتالوج الشامل</span>
+            <span class="nav-badge" id="badge-all">0</span>
+          </button>
+
+          <div class="nav-group-label">الأقسام</div>
+          <button class="nav-item" type="button" data-view="projects">
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            <span>مشاريعي</span>
+            <span class="nav-badge" id="badge-project">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="models">
+            <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 20V12m9-5-9 5-9-5"/></svg>
+            <span>نماذجي (AI / 3D)</span>
+            <span class="nav-badge" id="badge-model">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="programs">
+            <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 3.5h7M16.5 13v7"/></svg>
+            <span>برامجي والأدوات</span>
+            <span class="nav-badge" id="badge-program">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="languages">
+            <svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/></svg>
+            <span>لغات البرمجة ومواقعها</span>
+            <span class="nav-badge accent">جديد</span>
+          </button>
+          <button class="nav-item" type="button" data-view="lab">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M8 15h8"/></svg>
+            <span>مختبر الأفكار</span>
+            <span class="nav-badge accent" id="labIdeaCount">19</span>
+          </button>
+
+          <div class="nav-group-label">أدوات الأرشفة والـ ISO</div>
+          <button class="nav-item" type="button" data-view="packs">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span>استوديو الحزم (ISO)</span>
+            <span class="nav-badge accent" id="badge-packs">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="scanner">
+            <svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2m10 0h2a1 1 0 0 1 1 1v2m0 10v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/></svg>
+            <span>الماسح وبصمة SHA-256</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="vault-meter">
+            <div class="vault-meter-head">
+              <span>حجم الأرشيف المفهرس</span>
+              <strong id="sidebarTotalSize">0 GB</strong>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="sidebarVerifiedMeter" style="width: 0%"></div>
+            </div>
+            <small id="sidebarVerifiedText">0% موثق ببصمة SHA-256</small>
+          </div>
+
+          <div class="sidebar-io">
+            <button class="btn-ghost btn-sm" id="exportVaultBtn" type="button" title="تصدير نسخة احتياطية JSON">
+              ↓ تصدير JSON
+            </button>
+            <button class="btn-ghost btn-sm" id="importVaultBtn" type="button" title="استيراد نسخة احتياطية JSON">
+              ↑ استيراد JSON
+            </button>
+            <input id="importVaultInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title-wrap">
+            <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="فتح القائمة">☰</button>
+            <div>
+              <h1 id="viewTitle">لوحة التحكم</h1>
+              <p id="viewSubtitle">نظرة عامة على مستودعك الشخصي وحزم التثبيت أوفلاين</p>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <label class="search-box" aria-label="بحث في المستودع">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="globalSearch" type="search" placeholder="ابحث بالاسم، الإصدار، الوسم، البصمة..." />
+              <kbd>/</kbd>
+            </label>
+
+            <button class="icon-btn" id="themeToggleBtn" type="button" title="تبديل المظهر (داكن / فاتح)" aria-label="تبديل المظهر">
+              🌓
+            </button>
+            <button class="btn-secondary" id="quickScanBtn" type="button">
+              <span>📂</span>
+              <span class="hide-sm">مسح مجلد</span>
+            </button>
+            <button class="btn-secondary" id="quickNewPackBtn" type="button">
+              <span>💿</span>
+              <span class="hide-sm">حزمة ISO</span>
+            </button>
+            <button class="btn-primary" id="quickAddItemBtn" type="button">
+              <span>＋</span>
+              <span>إضافة عنصر</span>
+            </button>
+            <button class="gold-forum-button topbar-forum-button" id="topbarForumBtn" type="button" aria-label="فتح منتدى عالم التقنية">
+              <span class="gold-forum-icon" aria-hidden="true">◈</span>
+              <span class="gold-forum-copy"><strong>المنتدى</strong></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- VIEW: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="dashboard-layout">
+            <div class="dashboard-primary">
+              <section class="projects-heading">
+                <div>
+                  <span class="section-kicker">مساحة العمل</span>
+                  <h2>مشاريعي</h2>
+                  <p>كل مشاريعك ونماذجك وبرامجك في مكان واحد.</p>
+                </div>
+                <div class="dashboard-project-actions">
+                  <button class="btn-primary" type="button" id="dashboardCreateProjectBtn">＋ إضافة مشروع</button>
+                  <button class="gold-forum-button" type="button" id="openForumBtn" data-goto="forum">
+                    <span class="gold-forum-icon">◈</span>
+                    <span class="gold-forum-copy">
+                      <strong>منتدى عالم التقنية</strong>
+                      <small>مجتمع النقاش والمشاريع</small>
+                    </span>
+                    <span class="gold-forum-arrow">↗</span>
+                  </button>
+                </div>
+              </section>
+
+              <div class="project-filters">
+                <div class="category-pills" id="dashboardCategoryPills">
+                  <button class="pill active" type="button" data-dashboard-cat="all">الكل <span id="dashboardAllCount">0</span></button>
+                  <button class="pill" type="button" data-dashboard-cat="project">مشاريعي</button>
+                  <button class="pill" type="button" data-dashboard-cat="model">النماذج</button>
+                  <button class="pill" type="button" data-dashboard-cat="program">البرامج</button>
+                  <button class="pill" type="button" data-dashboard-cat="favorite">المفضلة ★</button>
+                </div>
+                <div class="project-view-controls">
+                  <button class="icon-btn active" type="button" aria-label="عرض شبكي">▦</button>
+                  <button class="icon-btn" type="button" data-goto="catalog" aria-label="فتح الكتالوج">☰</button>
+                </div>
+              </div>
+
+              <div class="project-cards-grid recent-items-list" id="dashboardRecentList">
+                <article class="project-card">
+                  <div class="project-preview preview-analytics"><span>V</span><i></i><i></i><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>لوحة تحليلات البيانات</h3><span class="project-type">مشروع · JavaScript</span></div><span class="project-status status-progress">قيد العمل</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل يومين</span><span class="project-card-more">•••</span></div>
+                </article>
+                <article class="project-card">
+                  <div class="project-preview preview-ai"><span>AI</span><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>مساعدك المحلي الذكي</h3><span class="project-type">نموذج · GGUF</span></div><span class="project-status status-done">مكتمل</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل 5 أيام</span><span class="project-card-more">•••</span></div>
+                </article>
+                <article class="project-card">
+                  <div class="project-preview preview-mobile"><span>▣</span><i></i><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>مكتبة الصور الشخصية</h3><span class="project-type">مشروع · React</span></div><span class="project-status status-progress">قيد العمل</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل أسبوع</span><span class="project-card-more">•••</span></div>
+                </article>
+                <article class="project-card">
+                  <div class="project-preview preview-package"><span>ISO</span><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>حزمة أدوات المطور</h3><span class="project-type">حزمة · Windows</span></div><span class="project-status status-done">جاهزة</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل أسبوعين</span><span class="project-card-more">•••</span></div>
+                </article>
+                <article class="project-card">
+                  <div class="project-preview preview-model"><span>3D</span><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>مكتبة الأصول ثلاثية الأبعاد</h3><span class="project-type">نموذج · Blender</span></div><span class="project-status status-done">مكتمل</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل شهر</span><span class="project-card-more">•••</span></div>
+                </article>
+                <article class="project-card">
+                  <div class="project-preview preview-tools"><span>⌘</span><i></i><i></i><b></b></div>
+                  <div class="project-card-copy"><div><h3>أدوات النظام المحمولة</h3><span class="project-type">برنامج · Portable</span></div><span class="project-status status-progress">قيد التنظيم</span></div>
+                  <div class="project-card-foot"><span>آخر تحديث قبل شهر</span><span class="project-card-more">•••</span></div>
+                </article>
+              </div>
+
+              <div class="dashboard-lower-grid">
+                <section class="panel dashboard-storage-panel">
+                  <div class="panel-header">
+                    <div><h3>توزيع المستودع</h3><p>المساحة المستخدمة حسب نوع المحتوى</p></div>
+                    <button class="btn-ghost btn-sm" type="button" data-goto="catalog">تفاصيل الكتالوج ←</button>
+                  </div>
+                  <div class="storage-bar" id="storageBar"></div>
+                  <div class="storage-legend" id="storageLegend"></div>
+                </section>
+                <section class="panel dashboard-packs-panel">
+                  <div class="panel-header">
+                    <div><h3>حزمك الأخيرة</h3><p>تجميعات جاهزة للأرشفة أو التصدير</p></div>
+                    <button class="btn-ghost btn-sm" type="button" data-goto="packs">عرض الكل ←</button>
+                  </div>
+                  <div class="mini-packs-list" id="dashboardPacksList"></div>
+                </section>
+              </div>
+            </div>
+
+            <aside class="dashboard-rail">
+              <section class="rail-card earnings-card">
+                <div class="rail-card-head">
+                  <div><span class="rail-label">حجم المستودع</span><strong id="kpiTotalSize">0 GB</strong></div>
+                  <span class="rail-select">هذا الشهر⌄</span>
+                </div>
+                <div class="chart-summary"><span>المحتوى المؤرشف</span><strong id="kpiTotalItems">0</strong></div>
+                <div class="mini-chart" aria-label="مخطط توزيع العناصر">
+                  <i style="height:28%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:79%"></i><i style="height:92%"></i>
+                </div>
+                <div class="chart-axis"><span>مشاريع</span><span>نماذج</span><span>برامج</span><span>حزم</span></div>
+                <div class="rail-chart-legend"><span><i></i> العناصر المفهرسة</span><strong id="kpiBreakdownText">0 مشروع • 0 نموذج • 0 برنامج</strong></div>
+              </section>
+
+              <section class="rail-card balance-card">
+                <div class="rail-card-head">
+                  <div><span class="rail-label">حالة التحقق</span><strong id="kpiVerifiedCount">0</strong></div>
+                  <span class="verified-mark">✓ SHA-256</span>
+                </div>
+                <div class="verification-progress"><span id="railVerifiedProgress"></span></div>
+                <div class="balance-foot"><span>موثق ببصمة رقمية</span><strong id="kpiVerifiedPct">0%</strong></div>
+                <button class="rail-action" type="button" data-goto="scanner" aria-label="فتح ماسح SHA-256">→</button>
+              </section>
+
+              <section class="rail-card activity-panel">
+                <div class="panel-header">
+                  <div><h3>آخر النشاطات</h3><p>تحديثات المستودع</p></div>
+                  <button class="btn-ghost btn-sm" id="clearActivityBtn" type="button">مسح</button>
+                </div>
+                <div class="activity-list" id="dashboardActivityList"></div>
+              </section>
+
+              <section class="rail-card rail-pack-count">
+                <div class="rail-pack-icon">💿</div>
+                <div><span class="rail-label">حزم ISO محفوظة</span><strong id="kpiTotalPacks">0</strong></div>
+                <button class="btn-ghost btn-sm" type="button" data-goto="packs">إدارة الحزم</button>
+              </section>
+              <button class="btn-ghost restore-demo-btn" id="resetDemoBtn" type="button">استعادة بيانات المثال</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW: CATALOG (shared for all / projects / models / programs) -->
+        <section class="view" id="view-catalog">
+          <div class="toolbar-panel">
+            <div class="category-pills" id="categoryPills">
+              <button class="pill active" type="button" data-cat="all">الكل</button>
+              <button class="pill" type="button" data-cat="project">📁 مشاريعي</button>
+              <button class="pill" type="button" data-cat="model">🧠 نماذجي</button>
+              <button class="pill" type="button" data-cat="program">⚙️ برامجي</button>
+            </div>
+
+            <div class="toolbar-filters">
+              <select id="filterInstallType" aria-label="تصفية حسب النوع">
+                <option value="all">كل الأنواع / الحالات</option>
+                <option value="portable">محمول (Portable)</option>
+                <option value="installer">مثبّت (Installer / Repack)</option>
+                <option value="iso">صورة قرص (ISO / Archive)</option>
+                <option value="gguf">نموذج (GGUF / Weights)</option>
+                <option value="source">مشروع / كود مصدري</option>
+              </select>
+
+              <select id="filterVerify" aria-label="تصفية حسب التوثيق">
+                <option value="all">الكل (موثق وغير موثق)</option>
+                <option value="verified">موثق SHA-256 فقط</option>
+                <option value="unverified">بدون بصمة بعد</option>
+              </select>
+
+              <select id="filterFavorite" aria-label="تصفية المفضلة">
+                <option value="all">كل العناصر</option>
+                <option value="favorite">المفضلة فقط ★</option>
+              </select>
+
+              <select id="sortSelect" aria-label="الترتيب">
+                <option value="newest">الأحدث إضافة</option>
+                <option value="name">الاسم (أ-ي / A-Z)</option>
+                <option value="size-desc">الأكبر حجماً</option>
+                <option value="size-asc">الأصغر حجماً</option>
+                <option value="rating">الأولوية / الأهمية</option>
+              </select>
+
+              <div class="view-mode-switch" role="group" aria-label="طريقة العرض">
+                <button class="mode-btn active" id="modeGridBtn" type="button" title="عرض بطاقات الكتالوج">▦</button>
+                <button class="mode-btn" id="modeTableBtn" type="button" title="عرض قائمة ISO مضغوطة">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-meta-bar">
+            <span id="catalogResultCount">0 عنصر</span>
+            <div class="catalog-meta-actions">
+              <button class="btn-ghost btn-sm" id="selectAllVisibleBtn" type="button">تحديد الظاهر للحزمة</button>
+            </div>
+          </div>
+
+          <div id="catalogContainer"></div>
+        </section>
+
+        <!-- VIEW: PROGRAMMING LANGUAGES HUB -->
+        <section class="view" id="view-languages">
+          <div class="languages-hero">
+            <div class="languages-hero-copy">
+              <span class="section-kicker">Developer Library • V1</span>
+              <h2>مكتبة لغات البرمجة والمشاريع والأدوات</h2>
+              <p>مرجع عملي لكل لغة: أين تتعلمها، لماذا تختارها، مشاريع مستوحاة جاهزة للتنفيذ، وبرامج تفيدك في التطوير.</p>
+            </div>
+            <button class="btn-primary" id="openLanguageGuideBtn" type="button">＋ اقترح مشروعًا جديدًا</button>
+          </div>
+
+          <div class="language-toolbar">
+            <div class="language-pills" id="languagePills">
+              <button class="pill active" type="button" data-language-filter="all">الكل</button>
+              <button class="pill" type="button" data-language-filter="web">تطوير الويب</button>
+              <button class="pill" type="button" data-language-filter="data">البيانات والذكاء</button>
+              <button class="pill" type="button" data-language-filter="systems">الأنظمة والأجهزة</button>
+              <button class="pill" type="button" data-language-filter="mobile">تطبيقات الهاتف</button>
+              <button class="pill" type="button" data-language-filter="games">الألعاب والمجسمات</button>
+            </div>
+            <label class="search-box language-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="languageSearch" type="search" placeholder="ابحث عن لغة أو مشروع أو موقع..." />
+            </label>
+          </div>
+
+          <div class="languages-grid" id="languagesGrid"></div>
+
+          <div class="developer-resource-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>مواقع مفيدة لكل لغة برمجة</h3>
+                  <p>روابط موثوقة للتعلم والوثائق والممارسة والأدوات المجانية</p>
+                </div>
+              </div>
+              <div class="resource-list" id="languageResourcesList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>أفكار ومشاريع مقترحة</h3>
+                  <p>مشاريع حقيقية لتقوية المحفظة وتوسيع مهاراتك</p>
+                </div>
+              </div>
+              <div class="idea-list" id="languageIdeasList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>برامج ومحررات وإضافات مفيدة</h3>
+                  <p>أدوات تطوير، Git، قواعد بيانات، واجهات API، ونماذج ذكاء محلي</p>
+                </div>
+              </div>
+              <div class="tool-list" id="developerToolsList"></div>
+            </section>
+          </div>
+
+          <section class="learning-roadmap panel">
+            <div class="panel-header">
+              <div>
+                <h3>اقتراح مسار تعلم ذكي لك</h3>
+                <p>اختر هدفك وسنحوّل المسار إلى مشاريع خطوة بخطوة</p>
+              </div>
+            </div>
+            <div class="roadmap-options" id="roadmapOptions">
+              <button type="button" data-roadmap="web">مطور ويب متكامل</button>
+              <button type="button" data-roadmap="ai">ذكاء اصطناعي ونماذج</button>
+              <button type="button" data-roadmap="games">مطور ألعاب</button>
+              <button type="button" data-roadmap="mobile">تطبيقات هاتف</button>
+              <button type="button" data-roadmap="systems">برمجة أنظمة وأمن</button>
+            </div>
+            <div class="roadmap-output" id="roadmapOutput">اختر مسارًا لعرض خطة تعلم ومشروع ختامي مقترح.</div>
+          </section>
+        </section>
+
+        <!-- VIEW: IDEA LAB -->
+        <section class="view" id="view-lab">
+          <div class="lab-hero">
+            <div>
+              <span class="section-kicker">Idea Lab • Project Foundry</span>
+              <h2>مختبر الأفكار ومصنع المشاريع</h2>
+              <p>استكشف أفكارًا قابلة للتنفيذ، صنّفها، احفظ المفضلة، وحوّل الفكرة إلى مشروع مسجّل في المستودع.</p>
+            </div>
+            <div class="lab-hero-actions">
+              <button class="btn-secondary" id="labMyProjectsBtn" type="button">📁 مشاريعي</button>
+              <button class="btn-primary" id="labNewProjectBtn" type="button">＋ مشروع جديد</button>
+              <button class="btn-secondary" id="exportLabFavoritesBtn" type="button">↓ تصدير المفضلة JSON</button>
+              <button class="btn-primary" id="randomIdeaBtn" type="button">✦ فكرة عشوائية</button>
+            </div>
+          </div>
+
+          <div class="lab-toolbar">
+            <div class="lab-filters" id="labFilters">
+              <button class="pill active" type="button" data-lab-category="all">الكل</button>
+              <button class="pill" type="button" data-lab-category="ai">ذكاء اصطناعي</button>
+              <button class="pill" type="button" data-lab-category="offline">أوفلاين وأتمتة</button>
+              <button class="pill" type="button" data-lab-category="web">ويب وواجهات</button>
+              <button class="pill" type="button" data-lab-category="security">أمان وشبكات</button>
+              <button class="pill" type="button" data-lab-category="system">أنظمة وأدوات</button>
+              <button class="pill" type="button" data-lab-category="tools">أفكار الأدوات التقنية</button>
+              <button class="pill" type="button" data-lab-category="games">ألعاب ومحاكاة</button>
+            </div>
+            <div class="lab-toolbar-controls">
+              <select id="labDifficultyFilter" aria-label="تصفية حسب الصعوبة">
+                <option value="all">كل المستويات</option>
+                <option value="مبتدئ">مبتدئ</option>
+                <option value="متوسط">متوسط</option>
+                <option value="متقدم">متقدم</option>
+              </select>
+              <select id="labSort" aria-label="ترتيب الأفكار">
+                <option value="featured">الأكثر ملاءمة</option>
+                <option value="easy">الأسرع للبدء</option>
+                <option value="name">الاسم</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-summary-bar">
+            <span id="labResultCount">0 فكرة</span>
+            <button class="btn-ghost btn-sm" id="labFavoriteOnlyBtn" type="button">★ المفضلة فقط</button>
+          </div>
+
+          <div class="lab-grid" id="labGrid"></div>
+        </section>
+
+        <!-- VIEW: SOCIAL FORUM -->
+        <section class="view" id="view-forum">
+          <div class="forum-hero">
+            <div class="forum-hero-copy">
+              <span class="forum-kicker"><i></i> منتدى عالم التقنية • المجتمع المحلي</span>
+              <h2>مكان يتطور فيه المطورون معًا</h2>
+              <p>ناقش المشاريع والأدوات واللغات، شارك تقدمك، واسأل المجتمع أوفلاين مع حفظ الموضوعات على الجهاز.</p>
+            </div>
+            <button class="forum-new-thread-btn" id="newForumThreadBtn" type="button"><span>＋</span> موضوع جديد</button>
+          </div>
+
+          <div class="forum-layout">
+            <aside class="forum-sidebar">
+              <div class="forum-profile-card">
+                <div class="forum-avatar">م</div>
+                <div>
+                  <strong>مستودع التقني</strong>
+                  <span>مطور • عضو نشط</span>
+                </div>
+              </div>
+              <div class="forum-category-list" id="forumCategoryList">
+                <button class="active" type="button" data-forum-category="all"><span>◈</span><strong>كل الموضوعات</strong><small id="forumAllCount">6</small></button>
+                <button type="button" data-forum-category="general"><span>💬</span><strong>النقاش العام</strong><small>2</small></button>
+                <button type="button" data-forum-category="projects"><span>📁</span><strong>المشاريع والأفكار</strong><small>2</small></button>
+                <button type="button" data-forum-category="help"><span>🛠️</span><strong>طلب مساعدة</strong><small>1</small></button>
+                <button type="button" data-forum-category="showcase"><span>✨</span><strong>عرض الإنجاز</strong><small>1</small></button>
+              </div>
+              <div class="forum-community-card">
+                <span class="community-status-dot"></span>
+                <div><strong>المجتمع متصل</strong><small>تعامل ودعم وفضول تقني</small></div>
+              </div>
+            </aside>
+
+            <main class="forum-feed">
+              <div class="forum-feed-toolbar">
+                <div class="forum-tabs" id="forumTabs">
+                  <button class="active" type="button" data-forum-sort="hot">الأكثر تفاعلًا</button>
+                  <button type="button" data-forum-sort="latest">الأحدث</button>
+                  <button type="button" data-forum-sort="unanswered">بدون إجابة</button>
+                </div>
+                <label class="search-box forum-search">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="forumSearch" type="search" placeholder="ابحث في المنتدى..." />
+                </label>
+              </div>
+
+              <div class="forum-thread-list" id="forumThreadList"></div>
+            </main>
+
+            <aside class="forum-aside">
+              <section class="forum-side-card">
+                <div class="forum-side-head"><h3>أعلى المساهمين</h3><span>هذا الأسبوع</span></div>
+                <div class="forum-leaderboard">
+                  <article><div class="leader-avatar gold">س</div><div><strong>سارة العلي</strong><small>مبرمجة ويب</small></div><b>1.8k</b></article>
+                  <article><div class="leader-avatar violet">ع</div><div><strong>عمر خالد</strong><small>Python وAI</small></div><b>1.3k</b></article>
+                  <article><div class="leader-avatar cyan">ن</div><div><strong>نور سامر</strong><small>أنظمة وأمن</small></div><b>980</b></article>
+                </div>
+              </section>
+
+              <section class="forum-side-card">
+                <div class="forum-side-head"><h3>وسوم رائجة</h3></div>
+                <div class="forum-tags">
+                  <button type="button">#Python</button>
+                  <button type="button">#JavaScript</button>
+                  <button type="button">#ISO</button>
+                  <button type="button">#Ollama</button>
+                  <button type="button">#Offline</button>
+                  <button type="button">#UI_Design</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW: ISO PACKS STUDIO -->
+        <section class="view" id="view-packs">
+          <div class="packs-hero">
+            <div>
+              <h3>استوديو تجميعات الـ ISO (Pack Builder)</h3>
+              <p>
+                استرجع روح أسطوانات التجميعات الذهبية قبل 2022: كوّن حزمتك الخاصة، رتب محتوياتها،
+                واحصل فورًا على سكريبت تثبيت صامت أو سكريبت بناء `.iso` حقيقي مع صفحة كتالوج أوفلاين.
+              </p>
+            </div>
+            <button class="btn-primary" id="createPackViewBtn" type="button">＋ إنشاء حزمة ISO جديدة</button>
+          </div>
+
+          <div class="packs-grid" id="packsGrid"></div>
+        </section>
+
+        <!-- VIEW: LOCAL SCANNER & SHA-256 VERIFIER -->
+        <section class="view" id="view-scanner">
+          <div class="scanner-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>ماسح المجلدات المحلي (100% أوفلاين)</h3>
+                  <p>اختر مجلد البرامج أو النماذج أو المشاريع ليقوم المتصفح بقراءة الملفات وحساب الحجم والبصمة تلقائيًا دون رفع أي بيانات</p>
+                </div>
+              </div>
+
+              <div class="dropzone" id="scannerDropzone">
+                <div class="dropzone-icon">📂</div>
+                <h4>اسحب الملفات إلى هنا أو اختر مجلداً من جهازك</h4>
+                <p>يدعم اكتشاف `.exe`, `.msi`, `.iso`, `.gguf`, `.safetensors`, `.onnx`, `.7z`, `.zip`, ومجلدات المشاريع</p>
+                <div class="dropzone-actions">
+                  <label class="btn-primary file-label">
+                    اختيار مجلد كامل
+                    <input id="folderInput" type="file" webkitdirectory directory multiple hidden />
+                  </label>
+                  <label class="btn-secondary file-label">
+                    اختيار ملفات مفردة
+                    <input id="filesInput" type="file" multiple hidden />
+                  </label>
+                </div>
+                <label class="checkbox-inline">
+                  <input id="computeHashToggle" type="checkbox" checked />
+                  <span>احسب بصمة SHA-256 للملفات (أبطأ للملفات الكبيرة جداً فوق 2GB)</span>
+                </label>
+              </div>
+
+              <div id="scannerResultsWrap" class="hidden">
+                <div class="scanner-results-head">
+                  <strong id="scannerSummary">تم فحص 0 ملف</strong>
+                  <div class="scanner-results-actions">
+                    <button class="btn-ghost btn-sm" id="scannerSelectAllBtn" type="button">تحديد الكل</button>
+                    <button class="btn-primary btn-sm" id="scannerImportBtn" type="button">استيراد المحدد للكتالوج</button>
+                  </div>
+                </div>
+                <div class="scanner-list" id="scannerList"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>فاحص مطابقة البصمة (Integrity Verifier)</h3>
+                  <p>تأكد أن ملف التثبيت أو النموذج لم يتلف أو يتغير بمقارنته مع بصمة SHA-256 المحفوظة</p>
+                </div>
+              </div>
+
+              <div class="verifier-box">
+                <label class="form-field">
+                  <span>اختر عنصرًا من الكتالوج للمقارنة (اختياري)</span>
+                  <select id="verifyTargetSelect">
+                    <option value="">-- مقارنة يدوية مع بصمة لصق --</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>البصمة المتوقعة (Expected SHA-256)</span>
+                  <input id="expectedHashInput" type="text" class="mono-input" placeholder="ألصق بصمة SHA-256 هنا (64 محرف ست عشري)..." />
+                </label>
+
+                <label class="form-field">
+                  <span>الملف المراد فحصه</span>
+                  <input id="verifyFileInput" type="file" />
+                </label>
+
+                <div class="verify-result" id="verifyResult">
+                  اختر ملفاً لحساب بصمته ومقارنتها محلياً.
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- FLOATING SELECTION QUEUE BAR (WPI Style) -->
+    <div class="selection-bar hidden" id="selectionBar" role="region" aria-label="قائمة التجهيز للحزمة">
+      <div class="selection-info">
+        <span class="selection-dot"></span>
+        <strong id="selectionCountText">0 عناصر محددة</strong>
+        <span id="selectionSizeText">(0 MB)</span>
+      </div>
+      <div class="selection-actions">
+        <button class="btn-primary btn-sm" id="queueCreatePackBtn" type="button">💿 جمع في حزمة ISO جديدة</button>
+        <button class="btn-secondary btn-sm" id="queueAddToPackBtn" type="button">＋ أضف لحزمة قائمة</button>
+        <button class="btn-secondary btn-sm" id="queueQuickScriptBtn" type="button">⚡ توليد سكريبت تثبيت فوري</button>
+        <button class="btn-ghost btn-sm" id="queueClearBtn" type="button">إلغاء</button>
+      </div>
+    </div>
+
+    <!-- MODAL: CREATE FORUM THREAD -->
+    <div class="modal-backdrop hidden" id="forumThreadModal" role="dialog" aria-modal="true" aria-labelledby="forumThreadModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="forumThreadModalTitle">نشر موضوع جديد في المنتدى</h3>
+          <button class="icon-btn" type="button" data-close-modal="forumThreadModal">✕</button>
+        </div>
+        <form id="forumThreadForm" class="modal-body">
+          <div class="form-grid-2">
+            <label class="form-field span-2">
+              <span>عنوان الموضوع *</span>
+              <input id="forumThreadTitle" type="text" required maxlength="120" placeholder="اكتب عنوانًا واضحًا ومختصرًا..." />
+            </label>
+            <label class="form-field">
+              <span>القسم</span>
+              <select id="forumThreadCategory">
+                <option value="general">النقاش العام</option>
+                <option value="projects">المشاريع والأفكار</option>
+                <option value="help">طلب مساعدة</option>
+                <option value="showcase">عرض الإنجاز</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>وسم الموضوع</span>
+              <input id="forumThreadTag" type="text" placeholder="#Python أو #Design" />
+            </label>
+            <label class="form-field span-2">
+              <span>المحتوى *</span>
+              <textarea id="forumThreadBody" required rows="6" placeholder="اشرح فكرتك أو سؤالك بالتفصيل، وما الذي جرّبته حتى الآن؟"></textarea>
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-ghost" type="button" data-close-modal="forumThreadModal">إلغاء</button>
+            <button class="btn-primary" type="submit">نشر الموضوع</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT ITEM -->
+    <div class="modal-backdrop hidden" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h3 id="itemModalTitle">إضافة عنصر جديد للمستودع</h3>
+          <button class="icon-btn" type="button" data-close-modal="itemModal">✕</button>
+        </div>
+        <form id="itemForm" class="modal-body">
+          <input type="hidden" id="itemId" />
+
+          <div class="form-grid-2">
+            <label class="form-field">
+              <span>التصنيف الرئيسي *</span>
+              <select id="itemCategory" required>
+                <option value="program">⚙️ برنامج / أداة (Program)</option>
+                <option value="model">🧠 نموذج ذكاء / 3D (Model)</option>
+                <option value="project">📁 مشروع شخصي (Project)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>الاسم *</span>
+              <input id="itemName" type="text" required placeholder="مثال: Qwen2.5-Coder-7B أو 7-Zip" />
+            </label>
+
+            <label class="form-field">
+              <span>الإصدار / الدقة (Version / Quant)</span>
+              <input id="itemVersion" type="text" placeholder="مثال: v24.08 أو Q4_K_M أو v1.2.0" />
+            </label>
+
+            <div class="form-field">
+              <span>الحجم *</span>
+              <div class="input-group">
+                <input id="itemSizeValue" type="number" step="0.01" min="0" required placeholder="0" />
+                <select id="itemSizeUnit" aria-label="وحدة الحجم">
+                  <option value="MB">MB</option>
+                  <option value="GB">GB</option>
+                  <option value="KB">KB</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="form-field">
+              <span>نوع الحزمة / الحالة</span>
+              <select id="itemInstallType">
+                <option value="portable">محمول (Portable)</option>
+                <option value="installer">مثبّت (Installer / Repack)</option>
+                <option value="iso">صورة قرص / أرشيف (ISO / 7z)</option>
+                <option value="gguf">نموذج محلي (GGUF / Weights)</option>
+                <option value="source">مشروع / كود مصدري</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>البيئة / المعمارية / المحرك</span>
+              <input id="itemPlatform" type="text" placeholder="مثال: Windows x64 / Ollama / Node.js 22" />
+            </label>
+
+            <label class="form-field span-2">
+              <span>المسار المحلي أو رابط المصدر</span>
+              <input id="itemPath" type="text" class="mono-input" placeholder="مثال: D:\Vault\Programs\7z2408-x64.exe أو https://github.com/..." />
+            </label>
+
+            <label class="form-field span-2">
+              <span>أمر التثبيت الصامت أو التشغيل (للحزم التلقائية)</span>
+              <input id="itemCommand" type="text" class="mono-input" placeholder="مثال: 7z2408-x64.exe /S  أو  ollama run qwen2.5-coder:7b" />
+            </label>
+
+            <label class="form-field span-2">
+              <span>البصمة الرقمية SHA-256 (اختياري)</span>
+              <input id="itemSha256" type="text" class="mono-input" placeholder="اختياري: 64 محرف للتحقق من سلامة الملف" />
+            </label>
+
+            <label class="form-field">
+              <span>الوسوم (مفصولة بفاصلة)</span>
+              <input id="itemTags" type="text" placeholder="مثال: أوفلاين, برمجة, طوارئ, AI" />
+            </label>
+
+            <label class="form-field">
+              <span>الأهمية في الحزم (الأولوية)</span>
+              <select id="itemPriority">
+                <option value="5">★★★★★ أساسي لا غنى عنه</option>
+                <option value="4" selected>★★★★☆ مهم</option>
+                <option value="3">★★★☆☆ قياسي</option>
+                <option value="2">★★☆☆☆ اختياري</option>
+              </select>
+            </label>
+
+            <label class="form-field span-2">
+              <span>الوصف وملاحظات التفعيل / المتطلبات</span>
+              <textarea id="itemNotes" rows="3" placeholder="متطلبات التشغيل (مثل 8GB VRAM)، خطوات ما بعد التثبيت، أو ملاحظاتك الخاصة..."></textarea>
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-ghost" type="button" data-close-modal="itemModal">إلغاء</button>
+            <button class="btn-primary" type="submit">حفظ في المستودع</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: ITEM DETAILS -->
+    <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <div class="detail-head-title">
+            <span id="detailBadge" class="cat-badge">برنامج</span>
+            <h3 id="detailTitle">اسم العنصر</h3>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal="detailModal">✕</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: CREATE / EDIT ISO PACK -->
+    <div class="modal-backdrop hidden" id="packModal" role="dialog" aria-modal="true" aria-labelledby="packModalTitle">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h3 id="packModalTitle">إنشاء حزمة ISO جديدة</h3>
+          <button class="icon-btn" type="button" data-close-modal="packModal">✕</button>
+        </div>
+        <form id="packForm" class="modal-body">
+          <input type="hidden" id="packId" />
+          <div class="form-grid-2">
+            <label class="form-field">
+              <span>اسم الحزمة / الأسطوانة *</span>
+              <input id="packName" type="text" required placeholder="مثال: تجميعة المطور الذهبية" />
+            </label>
+            <label class="form-field">
+              <span>رقم الإصدار</span>
+              <input id="packVersion" type="text" value="v1.0" placeholder="v1.0" />
+            </label>
+            <label class="form-field">
+              <span>النظام المستهدف</span>
+              <select id="packTargetOs">
+                <option value="Windows">Windows (PS1 / BAT / ISO)</option>
+                <option value="Linux">Linux / macOS (Bash / ISO)</option>
+                <option value="Cross-Platform">متعدد المنصات</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>لون غلاف القرص</span>
+              <select id="packTheme">
+                <option value="cyan">أزرق تقني (Cyan)</option>
+                <option value="amber">ذهبي كلاسيكي (Gold Pack)</option>
+                <option value="purple">نيون AI (Violet)</option>
+                <option value="emerald">أخضر نظام (Matrix)</option>
+              </select>
+            </label>
+            <label class="form-field span-2">
+              <span>وصف الحزمة</span>
+              <textarea id="packDesc" rows="2" placeholder="وصف مختصر لما تحتوي عليه الحزمة والغرض منها..."></textarea>
+            </label>
+          </div>
+
+          <div class="pack-picker-box">
+            <div class="pack-picker-head">
+              <span>اختر العناصر المضمنة في الحزمة (<strong id="packSelectedCount">0</strong> عنصر • <strong id="packSelectedSize">0 MB</strong>)</span>
+              <input id="packItemSearch" type="search" placeholder="تصفية العناصر..." />
+            </div>
+            <div class="pack-picker-list" id="packPickerList"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-ghost" type="button" data-close-modal="packModal">إلغاء</button>
+            <button class="btn-primary" type="submit">حفظ الحزمة</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: EXPORT / BUILD ISO STUDIO -->
+    <div class="modal-backdrop hidden" id="exportPackModal" role="dialog" aria-modal="true" aria-labelledby="exportPackTitle">
+      <div class="modal-card modal-xl">
+        <div class="modal-header">
+          <div>
+            <h3 id="exportPackTitle">مركز التصدير وبناء الحزمة</h3>
+            <p class="modal-subtitle" id="exportPackSubtitle"></p>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal="exportPackModal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="export-tabs" id="exportTabs">
+            <button class="tab-btn active" type="button" data-tab="ps1">⚡ Install-Pack.ps1</button>
+            <button class="tab-btn" type="button" data-tab="bat">🪟 Setup-Menu.bat</button>
+            <button class="tab-btn" type="button" data-tab="iso">💿 Build-ISO.ps1</button>
+            <button class="tab-btn" type="button" data-tab="manifest">📄 manifest.json & SHA256</button>
+            <button class="tab-btn" type="button" data-tab="html">🌐 كتالوج أوفلاين HTML</button>
+          </div>
+
+          <div class="export-meta" id="exportMetaInfo"></div>
+
+          <div class="code-preview-wrap">
+            <pre class="code-preview" id="exportCodePreview"></pre>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-secondary" id="copyExportBtn" type="button">📋 نسخ المحتوى</button>
+            <button class="btn-primary" id="downloadExportBtn" type="button">⬇ تحميل الملف</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: ADD SELECTION TO EXISTING PACK -->
+    <div class="modal-backdrop hidden" id="addToPackModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>إضافة المحدد إلى حزمة قائمة</h3>
+          <button class="icon-btn" type="button" data-close-modal="addToPackModal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="existingPackChoices" class="existing-pack-choices"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

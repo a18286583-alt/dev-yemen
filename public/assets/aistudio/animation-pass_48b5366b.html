@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حقل كلمة المرور</title>
+<style>
+:root{--bg:#f4f4f5;--card:#fff;--text:#18181b;--muted:#71717a;--line:#d4d4d8;--line2:#e4e4e7;--fill:#ececee;--fill-f:#e0e0e3;--ink:#18181b;--hi:#fff;--lo:#a1a1aa;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--dim:.4;color-scheme:light;
+--spring:cubic-bezier(.34,1.56,.64,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.38 8%,.86 16%,1.08 26%,1.07 36%,.99 50%,1.005 62%,1)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0b;--card:#121214;--text:#f4f4f5;--muted:#8d8d94;--line:#3a3a3f;--line2:#232327;--fill:#2a2a2d;--fill-f:#3a3a3e;--ink:#fff;--hi:#fff;--lo:#000;--ok:#5fd38d;--warn:#f5b84a;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0b;--card:#121214;--text:#f4f4f5;--muted:#8d8d94;--line:#3a3a3f;--line2:#232327;--fill:#2a2a2d;--fill-f:#3a3a3e;--ink:#fff;--hi:#fff;--lo:#000;--ok:#5fd38d;--warn:#f5b84a;--bad:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:start center;padding:24px 16px 24px min(340px, 52vw);overflow-x:clip;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;transition:padding-left .25s ease}
+body.panel-collapsed{padding-left:16px}
+.card{width:min(100%,420px);display:grid;gap:48px;padding:32px 24px 36px;background:var(--card);border:1px solid var(--line2);border-radius:28px}
+.tag{margin:0 0 14px;text-align:center;color:var(--muted);font-size:14px}
+.ui-pass{transition:opacity .35s}
+.card:has(.ui-pass:focus-within) .ui-pass:not(:focus-within){opacity:var(--dim)}
+.ui-field__label{display:block;margin:0 0 8px 2px;font-weight:500}
+.ui-field__box{position:relative;display:flex;align-items:center;height:48px;border-radius:999px}
+.ui-field__fx{position:absolute;pointer-events:none}
+.ui-nogl[data-variant="filled"] .ui-field__box{background:var(--fill)}
+.ui-nogl[data-variant="bordered"] .ui-field__box{box-shadow:inset 0 0 0 1px var(--line)}
+.ui-nogl[data-variant="bordered"] .ui-field__box:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.ui-field__input{position:relative;z-index:1;flex:1;min-width:0;height:100%;padding:0 22px 0 8px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;caret-color:var(--text)}
+.ui-field__input:-webkit-autofill{-webkit-text-fill-color:var(--text);transition:background-color 9999s}
+.ui-pass__level{position:absolute;z-index:1;left:24px;right:24px;bottom:5px;height:2px;overflow:hidden;border-radius:2px;pointer-events:none}
+.ui-pass__level i{display:block;height:100%;transform-origin:left;transform:scaleX(var(--lv,0));background:var(--lvc,var(--bad));transition:transform .5s var(--spring),background .3s}
+.ui-pass__caps{position:relative;z-index:1;visibility:hidden;margin-left:2px;padding:3px 8px;border-radius:99px;background:var(--fill-f);color:var(--warn);font-size:11px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s var(--spring),visibility .2s}
+[data-caps="true"] .ui-pass__caps{visibility:visible;opacity:1;transform:none}
+.ui-pass__eye{all:unset;position:relative;z-index:1;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;margin-left:6px;border-radius:50%;color:var(--muted);cursor:pointer;transition:color .2s,transform .3s var(--spring)}
+.ui-pass__eye:hover{color:var(--text)}
+.ui-pass__eye:active{transform:scale(.86)}
+.ui-pass__eye:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.ui-pass__eye svg{width:22px;height:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ui-pass__shut,.ui-pass__open{transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .5s var(--spring)}
+.ui-pass__open{opacity:0;transform:scaleY(.1)}
+[data-show="true"] .ui-pass__open{opacity:1;transform:none}
+[data-show="true"] .ui-pass__shut{opacity:0;transform:scaleY(.2)}
+.ui-pass__pupil{fill:currentColor;transform:translateX(var(--px,0px));transition:transform .35s var(--spring)}
+.ui-pass__rules{display:grid;gap:8px;margin:12px 0 0;padding:0 4px 0 0;list-style:none}
+.ui-pass__rules li{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;transition:color .25s}
+.ui-pass__rules li[data-ok="true"]{color:var(--text)}
+.ui-pass__tick{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ui-pass__tick circle{transform-box:fill-box;transform-origin:center;transition:fill .25s,stroke .25s,transform .5s var(--spring)}
+.ui-pass__tick path{stroke:var(--card);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .08s ease-out}
+li[data-ok="true"] .ui-pass__tick circle{fill:var(--ok);stroke:var(--ok);transform:scale(1.08)}
+li[data-ok="true"] .ui-pass__tick path{stroke-dashoffset:0}
+.ui-field__msg{min-height:1.4em;margin:8px 4px 0 0;color:var(--bad);font-size:14px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .35s var(--spring)}
+.ui-field__msg[data-on="true"]{opacity:1;transform:none}
+
+/* left tuning dock */
+.panel{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left,0px));top:max(12px,env(safe-area-inset-top,0px));width:min(310px,48vw);max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.panel[data-open="false"]{width:auto;max-height:none}
+.panel__bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 12px 10px 14px}
+.panel__bar h2{flex:1 1 auto;margin:0;font-size:14px}
+.btn{all:unset;box-sizing:border-box;padding:6px 10px;border-radius:99px;background:var(--fill);color:var(--text);font-size:12px;font-weight:500;cursor:pointer}
+.btn:active{transform:scale(.94)}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.panel__body{display:grid;gap:18px;padding:4px 14px 16px;overflow:auto;overscroll-behavior:contain}
+.panel[data-open="false"] .panel__body{display:none}
+.grp h3{margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:5px 0;font-size:13px}
+.row output{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.row input{grid-column:1/-1;width:100%;margin:5px 0 0;accent-color:var(--ink)}
+.cols{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px}
+.cols label{display:flex;align-items:center;gap:6px}
+.cols input{width:34px;height:28px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.json{width:100%;height:110px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--text);font:12px/1.4 ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){.ui-pass__eye,.ui-pass__shut,.ui-pass__open,.ui-pass__pupil,.ui-pass__tick *{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section><p class="tag">ممتلئ</p><div id="a"></div></section>
+  <section><p class="tag">محدد بإطار</p><div id="b"></div></section>
+</main>
+
+<section class="panel" id="panel" data-open="true" aria-label="لوحة الضبط">
+  <div class="panel__bar">
+    <h2>الضبط</h2>
+    <button class="btn" id="replay" type="button">إعادة</button>
+    <button class="btn" id="copy" type="button">نسخ</button>
+    <button class="btn" id="reset" type="button">افتراضي</button>
+    <button class="btn" id="toggle" type="button" aria-expanded="true">إخفاء</button>
+  </div>
+  <div class="panel__body" id="pbody"></div>
+</section>
+
+<template id="tpl">
+<div class="ui-field ui-pass">
+  <label class="ui-field__label"></label>
+  <div class="ui-field__box">
+    <canvas class="ui-field__fx" aria-hidden="true"></canvas>
+    <span class="ui-pass__level" aria-hidden="true"><i></i></span>
+    <input class="ui-field__input" name="password" type="password" dir="ltr" autocomplete="new-password" required>
+    <span class="ui-pass__caps" role="status"></span>
+    <button class="ui-pass__eye" type="button" aria-pressed="false" aria-label="إظهار كلمة المرور">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <g class="ui-pass__shut"><path d="M2.5 9q7.5 6.5 15 0"/><path d="M5.2 12.4l-1.1 1.9M10 13.6v2.3M14.8 12.4l1.1 1.9"/></g>
+        <g class="ui-pass__open"><path d="M2 10q8-7.6 16 0-8 7.6-16 0z"/><circle class="ui-pass__pupil" cx="10" cy="10" r="2.5"/></g>
+      </svg>
+    </button>
+  </div>
+  <ul class="ui-pass__rules"></ul>
+  <p class="ui-field__msg" aria-live="polite"></p>
+</div>
+</template>
+
+<script>
+/* ---------- الإعدادات (جميع القيم قابلة للتعديل المباشر من لوحة الضبط) ---------- */
+const S0 = {
+  "speed": 310,
+  "duration": 5.5,
+  "pulses": 1,
+  "gap": 0.05,
+  "decay": 2.45,
+  "focusRate": 30,
+  "wavelength": 81,
+  "width": 27,
+  "warp": 9,
+  "idle": 1,
+  "focusTh": 3.6,
+  "thPulse": 1.2,
+  "glow": 0.55,
+  "hi": 0.28,
+  "lo": 0.5,
+  "dim": 0.85,
+  "click": 1.3,
+  "cInk": "",
+  "cHi": "",
+  "cLo": ""
+};
+const S = { ...S0 };
+try { const o = JSON.parse(localStorage.getItem("pf-wave-v2") || "{}"); for (const k in S0) if (k in o) S[k] = o[k]; } catch (_) {}
+const save = () => { try { localStorage.setItem("pf-wave-v2", JSON.stringify(S)); } catch (_) {} };
+const SPEC = [
+  ["الحركة", [["speed", "السرعة (بكسل/ث)", 40, 600, 5], ["duration", "المدة (ث)", 1, 10, .1], ["pulses", "عدد النبضات", 1, 6, 1], ["gap", "الفاصل بين النبضات (ث)", .05, 1.2, .01], ["decay", "معدل التلاشي", .1, 3, .05], ["focusRate", "سرعة انتقال التركيز", 2, 30, 1]]],
+  ["شكل الموجة", [["wavelength", "الطول الموجي (بكسل)", 16, 120, 1], ["width", "عرض الموجة (بكسل)", 15, 140, 1]]],
+  ["الإطار", [["warp", "التشويه (بكسل)", 0, 24, .5], ["idle", "سماكة السكون", 0, 4, .1], ["focusTh", "سماكة التركيز", .5, 7, .1], ["thPulse", "نبض السماكة", 0, 8, .1], ["glow", "التوهج", 0, 1.5, .05]]],
+  ["الحقل", [["hi", "الموجات الفاتحة", 0, 1, .01], ["lo", "الموجات الداكنة", 0, 1, .01], ["dim", "تعتيم الحقل الآخر", 0, 1, .05]]],
+  ["النقر", [["click", "قوة النقر (0 = إيقاف)", 0, 2.5, .05]]]
+];
+const FX = [];
+
+const COMMON = new Set(["password","password1","password123","123456","1234567","12345678","123456789","1234567890","0123456789","qwerty","qwerty123","qwertyuiop","abc123","letmein","iloveyou","admin","welcome","monkey","dragon","football","111111","000000","passw0rd","p@ssw0rd","changeme","princess","sunshine","master","login","trustno1"]);
+const RULES = [
+  { label: "10 أحرف أو أكثر", fix: "استخدم 10 أحرف على الأقل.", test: v => v.length >= 10 },
+  { label: "حرف ورقم على الأقل", fix: "أضف حرفاً ورقماً.", test: v => /\p{L}/u.test(v) && /\d/.test(v) },
+  { label: "ليست كلمة مرور شائعة", fix: "كلمة المرور هذه شائعة جداً.", test: v => v.length > 0 && !COMMON.has(v.toLowerCase()) }
+];
+
+/* ---------- شادر الموجة ---------- */
+const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 u_canvas,u_box,u_click;
+uniform float u_pad,u_t,u_amp,u_focus,u_variant,u_dpr;
+uniform float u_speed,u_k,u_g,u_pulses,u_gap,u_decay,u_dur,u_warp,u_idle,u_fth,u_thp,u_glow,u_hib,u_lob;
+uniform vec3 u_ink,u_fill,u_fillf,u_line,u_hi,u_lo;
+vec4 over(vec4 d,vec3 c,float a){return vec4(c*a,a)+d*(1.-a);}
+float pill(vec2 p,vec2 h){float r=h.y;return length(vec2(max(abs(p.x)-(h.x-r),0.),p.y))-r;}
+void main(){
+  vec2 f=vec2(gl_FragCoord.x,u_canvas.y*u_dpr-gl_FragCoord.y)/u_dpr;
+  vec2 p=f-vec2(u_pad);
+  vec2 h=u_box*.5;
+  vec2 dv=p-u_click;
+  float d=length(dv);
+  vec2 dir=dv/max(d,1.);
+  float w=0.;
+  for(int i=0;i<6;i++){
+    if(float(i)>=u_pulses)break;
+    float ti=u_t-float(i)*u_gap;
+    if(ti>0.){
+      float x=d-ti*u_speed;
+      w+=cos(x*u_k)*exp(-x*x*u_g)*exp(-ti*u_decay)*(1.-.15*float(i));
+    }
+  }
+  w*=u_amp*(1.-smoothstep(u_dur*.7,u_dur,u_t));
+  vec2 q=p-dir*(w*u_warp);
+  float s=pill(q-h,h);
+  float inside=1.-smoothstep(-.8,.8,s);
+  vec4 col=vec4(0.);
+  if(u_variant<.5){
+    col=over(col,mix(u_fill,u_fillf,u_focus),inside);
+    col=over(col,u_hi,inside*u_hib*clamp(w,0.,1.));
+    col=over(col,u_lo,inside*u_lob*clamp(-w,0.,1.));
+  }else{
+    col=over(col,u_hi,inside*u_hib*.55*clamp(w,0.,1.));
+    col=over(col,u_lo,inside*u_lob*.55*clamp(-w,0.,1.));
+    float th=mix(u_idle,u_fth,u_focus)+u_thp*abs(w);
+    float st=(1.-smoothstep(th*.5-.7,th*.5+.7,abs(s+th*.5+.4)))*smoothstep(0.,.4,th);
+    col=over(col,mix(u_line,u_ink,u_focus),st);
+    float gw=exp(-max(s,0.)/7.)*u_glow*abs(w)*u_focus;
+    col=over(col,u_ink,clamp(gw,0.,1.)*(1.-inside));
+  }
+  gl_FragColor=col;
+}`;
+const UN = ["canvas","box","pad","click","t","amp","focus","variant","dpr","ink","fill","fillf","line","hi","lo","speed","k","g","pulses","gap","decay","dur","warp","idle","fth","thp","glow","hib","lob"];
+
+function makeGL(cv) {
+  const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "a");
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; UN.forEach(n => U[n] = gl.getUniformLocation(pr, "u_" + n));
+  return { gl, U };
+}
+
+const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+probe.canvas.width = probe.canvas.height = 1;
+const rgb = (el, name) => {
+  probe.clearRect(0, 0, 1, 1); probe.fillStyle = getComputedStyle(el).getPropertyValue(name).trim() || "#888";
+  probe.fillRect(0, 0, 1, 1); const d = probe.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255];
+};
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const toHex = name => "#" + rgb(document.documentElement, name).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+
+function shader(root) {
+  const box = root.querySelector(".ui-field__box"), cv = root.querySelector(".ui-field__fx"), input = root.querySelector("input");
+  const variant = root.dataset.variant === "bordered" ? 1 : 0;
+  const g = makeGL(cv);
+  if (!g) { root.classList.add("ui-nogl"); cv.remove(); return { ripple() {}, replay() {}, poke() {} }; }
+  const { gl, U } = g, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches ? .35 : 1;
+  const col = {};
+  const colors = () => {
+    col.ink = S.cInk ? hexRgb(S.cInk) : rgb(root, "--ink");
+    col.hi = S.cHi ? hexRgb(S.cHi) : rgb(root, "--hi");
+    col.lo = S.cLo ? hexRgb(S.cLo) : rgb(root, "--lo");
+    col.fill = rgb(root, "--fill"); col.fillf = rgb(root, "--fill-f"); col.line = rgb(root, "--line");
+  };
+  let PAD = 28, w = 0, h = 0, focus = 0, target = 0, rip = { x: 0, y: 0, t0: 0, amp: 0 }, raf = 0, last = 0;
+
+  const draw = now => {
+    const t = (now - rip.t0) / 1000, run = rip.amp > 0 && t < S.duration;
+    const f1 = (n, v) => gl.uniform1f(U[n], v);
+    gl.uniform2f(U.canvas, w + PAD * 2, h + PAD * 2); gl.uniform2f(U.box, w, h); gl.uniform2f(U.click, rip.x, rip.y);
+    f1("pad", PAD); f1("t", run ? t : 99); f1("amp", run ? rip.amp : 0); f1("focus", focus); f1("variant", variant); f1("dpr", dpr);
+    f1("speed", S.speed); f1("k", Math.PI * 2 / S.wavelength); f1("g", 1 / (2 * S.width * S.width));
+    f1("pulses", S.pulses); f1("gap", S.gap); f1("decay", S.decay); f1("dur", S.duration);
+    f1("warp", S.warp); f1("idle", S.idle); f1("fth", S.focusTh); f1("thp", S.thPulse); f1("glow", S.glow);
+    f1("hib", S.hi); f1("lob", S.lo);
+    ["ink", "fill", "fillf", "line", "hi", "lo"].forEach(n => gl.uniform3fv(U[n], col[n]));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return run;
+  };
+  const tick = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    focus += (target - focus) * (1 - Math.exp(-dt * S.focusRate));
+    if (Math.abs(target - focus) < .003) focus = target;
+    raf = draw(now) || focus !== target ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!raf) { colors(); last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const size = () => {
+    PAD = Math.min(80, Math.ceil(20 + S.warp * Math.max(S.click, 1) * 1.2));
+    w = box.offsetWidth; h = box.offsetHeight;
+    const cw = w + PAD * 2, ch = h + PAD * 2;
+    cv.style.cssText = `left:${-PAD}px;top:${-PAD}px;width:${cw}px;height:${ch}px`;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    gl.viewport(0, 0, cv.width, cv.height); colors(); draw(performance.now());
+  };
+  const ripple = (x, y, key) => {
+    const amp = (S[key] || 0) * calm, now = performance.now();
+    if (amp <= 0) return;
+    rip = { x, y, t0: now, amp }; go();
+  };
+
+  box.addEventListener("pointerdown", e => {
+    const r = box.getBoundingClientRect();
+    ripple(e.clientX - r.left, e.clientY - r.top, "click");
+  });
+  input.addEventListener("focus", () => { target = 1; go(); });
+  input.addEventListener("blur", () => { target = 0; go(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colors(); go(); });
+  new ResizeObserver(size).observe(box); size();
+  return { ripple, replay: () => ripple(w * .3, h / 2, "click"), poke: () => { size(); go(); } };
+}
+
+/* ---------- منطق كلمة المرور ---------- */
+function passwordField(root, { rules = RULES, fx } = {}) {
+  const $ = s => root.querySelector(s);
+  const box = $(".ui-field__box"), input = $("input"), ul = $(".ui-pass__rules"), msg = $(".ui-field__msg"), eye = $(".ui-pass__eye"), caps = $(".ui-pass__caps"), lv = $(".ui-pass__level");
+  let touched = false;
+  ul.id = input.id + "-rules"; msg.id = input.id + "-msg";
+  input.setAttribute("aria-describedby", ul.id + " " + msg.id);
+  const items = rules.map(r => {
+    const li = document.createElement("li");
+    li.dataset.ok = "false";
+    li.innerHTML = '<svg class="ui-pass__tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path pathLength="1" d="M6.2 10.4l2.6 2.6 5-5.2"/></svg><span></span>';
+    li.lastChild.textContent = r.label; ul.append(li); return li;
+  });
+  if (!rules.length) lv.hidden = true;
+  const look = () => {
+    const v = input.value, c = input.selectionStart ?? v.length;
+    root.style.setProperty("--px", (v ? (Math.min(c, 16) / 16 - .5) * 6 : 0).toFixed(2) + "px");
+  };
+  const update = () => {
+    const v = input.value, res = rules.map(r => r.test(v));
+    items.forEach((li, i) => li.dataset.ok = String(res[i]));
+    const ratio = rules.length ? res.filter(Boolean).length / rules.length : 0;
+    lv.firstChild.style.cssText = `--lv:${v ? Math.max(ratio, .08) : 0};--lvc:var(--${ratio >= 1 ? "ok" : ratio > .4 ? "warn" : "bad"})`;
+    const bad = res.indexOf(false), show = touched && v && bad > -1;
+    if (show) msg.textContent = rules[bad].fix;
+    msg.dataset.on = String(!!show);
+    look();
+  };
+  input.addEventListener("input", update);
+  input.addEventListener("blur", () => { touched = true; root.dataset.caps = "false"; caps.textContent = ""; update(); });
+  ["keyup", "click", "focus"].forEach(e => input.addEventListener(e, look));
+  const capsCheck = e => { const on = !!e.getModifierState?.("CapsLock"); root.dataset.caps = String(on); caps.textContent = on ? "Caps Lock" : ""; };
+  input.addEventListener("keydown", capsCheck); input.addEventListener("keyup", capsCheck);
+  eye.addEventListener("pointerdown", e => e.preventDefault());
+  eye.addEventListener("click", () => {
+    const s = input.selectionStart, e = input.selectionEnd, show = input.type === "password";
+    input.type = show ? "text" : "password";
+    root.dataset.show = String(show);
+    eye.setAttribute("aria-pressed", String(show));
+    eye.setAttribute("aria-label", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+    try { input.setSelectionRange(s, e); } catch (_) {}
+    look();
+  });
+  update();
+}
+
+[["a", "filled"], ["b", "bordered"]].forEach(([id, variant]) => {
+  const host = document.getElementById(id), el = document.getElementById("tpl").content.firstElementChild.cloneNode(true);
+  el.dataset.variant = variant;
+  const input = el.querySelector("input"); input.id = "pw-" + variant;
+  const lab = el.querySelector("label"); lab.htmlFor = input.id; lab.textContent = "كلمة المرور";
+  host.append(el);
+  const fx = shader(el); FX.push(fx);
+  passwordField(el, { fx });
+});
+
+/* ---------- لوحة الضبط ---------- */
+const $id = id => document.getElementById(id), pbody = $id("pbody"), panel = $id("panel");
+const apply = () => { document.documentElement.style.setProperty("--dim", S.dim); FX.forEach(f => f.poke()); save(); };
+const fmt = (v, step) => step >= 1 ? String(Math.round(v)) : v.toFixed(step < .1 ? 2 : 1);
+
+function renderPanel() {
+  pbody.textContent = "";
+  const ta = document.createElement("textarea");
+  ta.className = "json"; ta.id = "json"; ta.readOnly = true; ta.hidden = true; ta.setAttribute("aria-label", "JSON الإعدادات");
+  pbody.append(ta);
+  SPEC.forEach(([title, rows]) => {
+    const g = document.createElement("div"); g.className = "grp";
+    g.innerHTML = "<h3></h3>"; g.firstChild.textContent = title;
+    rows.forEach(([key, label, min, max, step]) => {
+      const row = document.createElement("label"); row.className = "row";
+      const span = document.createElement("span"); span.textContent = label;
+      const out = document.createElement("output"); out.textContent = fmt(S[key], step);
+      const r = document.createElement("input");
+      Object.assign(r, { type: "range", min, max, step, value: S[key] });
+      r.addEventListener("input", () => { S[key] = +r.value; out.textContent = fmt(S[key], step); apply(); });
+      r.addEventListener("change", () => FX.forEach(f => f.replay()));
+      row.append(span, out, r); g.append(row);
+    });
+    pbody.append(g);
+  });
+  const cg = document.createElement("div"); cg.className = "grp";
+  cg.innerHTML = '<h3>الألوان</h3><div class="cols"></div>';
+  const cols = cg.lastChild, pickers = [];
+  [["cInk", "الإطار", "--ink"], ["cHi", "فاتح", "--hi"], ["cLo", "داكن", "--lo"]].forEach(([key, label, v]) => {
+    const l = document.createElement("label"), i = document.createElement("input");
+    i.type = "color"; i.value = S[key] || toHex(v);
+    i.addEventListener("input", () => { S[key] = i.value; apply(); });
+    i.addEventListener("change", () => FX.forEach(f => f.replay()));
+    l.append(i, label); cols.append(l); pickers.push([i, key, v]);
+  });
+  const auto = document.createElement("button");
+  auto.className = "btn"; auto.type = "button"; auto.textContent = "ألوان السمة";
+  auto.addEventListener("click", () => { pickers.forEach(([i, k, v]) => { S[k] = ""; i.value = toHex(v); }); apply(); });
+  cols.append(auto); pbody.append(cg);
+}
+
+const syncLayout = () => {
+  const open = panel.dataset.open === "true";
+  document.body.classList.toggle("panel-collapsed", !open);
+  document.body.style.paddingBottom = (open ? 24 : panel.offsetHeight + 24) + "px";
+};
+
+$id("replay").addEventListener("click", () => FX.forEach(f => f.replay()));
+$id("reset").addEventListener("click", () => { Object.assign(S, S0); renderPanel(); apply(); FX.forEach(f => f.replay()); });
+$id("toggle").addEventListener("click", e => {
+  const open = panel.dataset.open !== "true";
+  panel.dataset.open = String(open); e.currentTarget.setAttribute("aria-expanded", String(open)); e.currentTarget.textContent = open ? "إخفاء" : "إظهار";
+  syncLayout();
+});
+$id("copy").addEventListener("click", async e => {
+  const btn = e.currentTarget, txt = JSON.stringify(S, null, 2), ta = $id("json");
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (_) {}
+  if (!ok) { ta.hidden = false; ta.value = txt; ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} }
+  btn.textContent = ok ? "تم النسخ" : "حدد النص"; setTimeout(() => btn.textContent = "نسخ", 1800);
+});
+new ResizeObserver(syncLayout).observe(panel);
+renderPanel(); apply(); syncLayout();
+</script>
+</body>
+</html>
