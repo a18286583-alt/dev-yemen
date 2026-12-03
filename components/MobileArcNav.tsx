@@ -21,7 +21,6 @@ import {
   NotebookPen,
   ShieldCheck,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { isSettingsPanelOwner } from '@/lib/owner-settings';
 import type { UserPublic, ViewName } from '@/lib/types';
 
@@ -39,6 +38,17 @@ interface ArcNavItem {
   shortLabel: string;
   icon: typeof LayoutDashboard;
   unreadDot?: boolean;
+}
+
+function centerButtonInContainer(container: HTMLDivElement | null, btn: HTMLButtonElement | null) {
+  if (!container || !btn) return;
+  const cRect = container.getBoundingClientRect();
+  const bRect = btn.getBoundingClientRect();
+  const delta = bRect.left + bRect.width / 2 - (cRect.left + cRect.width / 2);
+  container.scrollTo({
+    left: container.scrollLeft + delta,
+    behavior: 'smooth',
+  });
 }
 
 export default function MobileArcNav({
@@ -159,7 +169,7 @@ export default function MobileArcNav({
   useEffect(() => {
     const activeBtn = itemRefs.current[activeView];
     if (activeBtn) {
-      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      centerButtonInContainer(scrollerRef.current, activeBtn);
     }
     handleScroll();
     window.addEventListener('resize', applyArcCurve);
@@ -188,33 +198,28 @@ export default function MobileArcNav({
           className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 h-20 w-28 rounded-t-full bg-gradient-to-t from-indigo-500/20 via-cyan-400/12 to-transparent dark:from-[#8c94ff]/24 dark:via-cyan-400/12 blur-[2px]"
         />
 
-        {/* Smooth 120fps Touch Momentum Scroller (no CSS scroll-smooth or snap conflict during swipe) */}
+        {/* Smooth 120fps Touch Momentum Scroller */}
         <div
           ref={scrollerRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto overscroll-x-contain touch-pan-x px-[38%] pt-5 pb-5"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto overscroll-x-contain touch-pan-x px-[36%] pt-4 pb-6"
         >
           {items.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
 
             return (
-              <motion.button
+              <button
                 key={item.id}
                 ref={(el) => {
                   itemRefs.current[item.id] = el;
                 }}
                 type="button"
-                whileTap={{ scale: 0.9 }}
                 onClick={(e) => {
                   onSelectView(item.id);
-                  e.currentTarget.scrollIntoView({
-                    behavior: 'smooth',
-                    inline: 'center',
-                    block: 'nearest',
-                  });
+                  centerButtonInContainer(scrollerRef.current, e.currentTarget);
                 }}
-                className="relative flex flex-col items-center justify-center gap-1 min-w-[66px] py-1.5 px-1.5 rounded-2xl cursor-pointer shrink-0 select-none will-change-transform origin-bottom"
+                className="group relative flex flex-col items-center justify-center gap-1 min-w-[66px] py-1.5 px-1.5 rounded-2xl cursor-pointer shrink-0 select-none will-change-transform origin-bottom"
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -226,7 +231,7 @@ export default function MobileArcNav({
                 )}
 
                 <span
-                  className={`relative flex h-9 w-9 items-center justify-center rounded-2xl transition-all duration-200 ${
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-2xl transition-all duration-200 group-active:scale-90 ${
                     isActive
                       ? 'bg-gradient-to-br from-[#8c94ff] to-cyan-400 text-[#111322] shadow-md shadow-indigo-500/30'
                       : 'bg-slate-200/70 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
@@ -250,7 +255,7 @@ export default function MobileArcNav({
                 >
                   {item.shortLabel}
                 </span>
-              </motion.button>
+              </button>
             );
           })}
         </div>

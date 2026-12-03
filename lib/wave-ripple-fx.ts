@@ -31,13 +31,13 @@ export const WAVE_RIPPLE_DEFAULT_PRESET: WaveRipplePreset = {
   wavelength: 81,
   width: 27,
   warp: 9,
-  idle: 1,
-  focusTh: 3.6,
-  thPulse: 1.2,
-  glow: 0.55,
-  hi: 0.28,
-  lo: 0.5,
-  click: 1.3,
+  idle: 1.2,
+  focusTh: 3.4,
+  thPulse: 1.6,
+  glow: 0.65,
+  hi: 0.36,
+  lo: 0.45,
+  click: 1.35,
 };
 
 export const WAVE_RIPPLE_OVERLAY_PRESET: WaveRipplePreset = {
@@ -46,17 +46,17 @@ export const WAVE_RIPPLE_OVERLAY_PRESET: WaveRipplePreset = {
   duration: 2.35,
   pulses: 2,
   gap: 0.14,
-  decay: 2.2,
+  decay: 2.1,
   wavelength: 74,
   width: 30,
-  warp: 8,
+  warp: 4,
   idle: 0,
-  focusTh: 2.2,
-  thPulse: 2.0,
-  glow: 0.65,
-  hi: 0.34,
-  lo: 0.42,
-  click: 1.35,
+  focusTh: 2.4,
+  thPulse: 2.2,
+  glow: 0.72,
+  hi: 0.42,
+  lo: 0.44,
+  click: 1.4,
 };
 
 export interface WaveRippleOptions {
@@ -125,22 +125,26 @@ void main(){
     col=over(col,u_hi,inside*u_hib*clamp(w,0.,1.));
     col=over(col,u_lo,inside*u_lob*clamp(-w,0.,1.));
   }else if(u_variant<1.5){
-    col=over(col,u_hi,inside*u_hib*.55*clamp(w,0.,1.));
+    float activeGlow=max(u_focus,clamp(abs(w)*1.4,0.,1.));
+    col=over(col,mix(u_fill,u_fillf,u_focus),inside*.35);
+    col=over(col,u_hi,inside*u_hib*.7*clamp(w,0.,1.));
     col=over(col,u_lo,inside*u_lob*.55*clamp(-w,0.,1.));
+    col=over(col,u_ink,inside*.24*abs(w));
     float th=mix(u_idle,u_fth,u_focus)+u_thp*abs(w);
     float st=(1.-smoothstep(th*.5-.7,th*.5+.7,abs(s+th*.5+.4)))*smoothstep(0.,.4,th);
-    col=over(col,mix(u_line,u_ink,u_focus),st);
-    float gw=exp(-max(s,0.)/7.)*u_glow*abs(w)*u_focus;
+    col=over(col,mix(u_line,u_ink,activeGlow),st);
+    float gw=exp(-max(s,0.)/7.)*u_glow*abs(w)*activeGlow;
     col=over(col,u_ink,clamp(gw,0.,1.)*(1.-inside));
   }else{
     float waveEnv=clamp(abs(w)*2.2,0.,1.);
-    col=over(col,u_hi,inside*u_hib*.75*clamp(w,0.,1.));
+    col=over(col,u_hi,inside*u_hib*.82*clamp(w,0.,1.));
     col=over(col,u_lo,inside*u_lob*.65*clamp(-w,0.,1.));
+    col=over(col,u_ink,inside*.32*waveEnv);
     float th=u_focus*u_fth+u_thp*abs(w);
     float st=(1.-smoothstep(th*.5-.7,th*.5+.7,abs(s+th*.5+.25)))*smoothstep(0.,.25,th);
     col=over(col,u_ink,st*waveEnv);
-    float gw=exp(-max(s,0.)/9.)*u_glow*abs(w)*u_focus;
-    col=over(col,u_ink,clamp(gw,0.,1.)*(1.-inside));
+    float innerEdge=exp(-max(-s,0.)/16.)*u_glow*clamp(abs(w)*1.8,0.,1.)*inside;
+    col=over(col,u_ink,clamp(innerEdge,0.,1.));
   }
   gl_FragColor=col;
 }`;
@@ -279,6 +283,12 @@ export function attachWaveRipple(
   const variantNum = variant === 'filled' ? 0 : variant === 'bordered' ? 1 : 2;
   const clipToBounds = options.clipToBounds ?? variant === 'overlay';
 
+  let setRelativePosition = false;
+  if (getComputedStyle(box).position === 'static') {
+    box.style.position = 'relative';
+    setRelativePosition = true;
+  }
+
   const cv = document.createElement('canvas');
   cv.className = 'ui-field__fx';
   cv.setAttribute('aria-hidden', 'true');
@@ -290,6 +300,9 @@ export function attachWaveRipple(
   const bundle = createProgram(cv);
   if (!bundle) {
     cv.remove();
+    if (setRelativePosition && !box.querySelector(':scope > .ui-field__fx')) {
+      box.style.position = '';
+    }
     options.onWebGLUnsupported?.();
     return {
       ripple() {},
@@ -324,7 +337,7 @@ export function attachWaveRipple(
     colors.line = resolveColorRgb(box, '--ui-line');
   };
 
-  let pad = 28;
+  let pad = clipToBounds ? 0 : 20;
   let width = 0;
   let height = 0;
   let radius = 24;
@@ -336,7 +349,7 @@ export function attachWaveRipple(
   let disposed = false;
 
   const drawFrame = (now: number) => {
-    if (disposed || width <= 0 || height <= 0) return false;
+    if (disposed || width <= 0 || height <= 0 || gl.isContextLost()) return false;
     const t = Math.max(0.0001, (now - rip.t0) / 1000);
     const run = rip.amp > 0 && t < preset.duration;
 
@@ -384,7 +397,7 @@ export function attachWaveRipple(
 
   const tick = (now: number) => {
     if (disposed) return;
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    const dt = Math.max(0.001, Math.min((now - lastTime) / 1000, 0.05));
     lastTime = now;
     focusVal += (targetFocus - focusVal) * (1 - Math.exp(-dt * preset.focusRate));
     if (Math.abs(targetFocus - focusVal) < 0.003) focusVal = targetFocus;
@@ -405,8 +418,8 @@ export function attachWaveRipple(
   const resize = () => {
     if (disposed) return;
     pad = clipToBounds
-      ? 2
-      : Math.min(80, Math.ceil(20 + preset.warp * Math.max(preset.click, 1) * 1.2));
+      ? 0
+      : Math.min(22, Math.ceil(10 + preset.warp * Math.max(preset.click, 1) * 0.9));
     width = box.offsetWidth;
     height = box.offsetHeight;
     radius = detectBorderRadius(box, options.borderRadius);
@@ -424,6 +437,13 @@ export function attachWaveRipple(
     refreshColors();
     drawFrame(performance.now());
   };
+
+  const onContextLost = (e: Event) => {
+    if (!disposed) {
+      e.preventDefault();
+    }
+  };
+  cv.addEventListener('webglcontextlost', onContextLost);
 
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   const onThemeChange = () => {
@@ -490,6 +510,7 @@ export function attachWaveRipple(
     destroy: () => {
       disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
+      cv.removeEventListener('webglcontextlost', onContextLost);
       mq.removeEventListener('change', onThemeChange);
       themeObserver.disconnect();
       resizeObserver.disconnect();
@@ -498,6 +519,12 @@ export function attachWaveRipple(
       gl.deleteShader(vs);
       gl.deleteShader(fs);
       cv.remove();
+      if (!gl.isContextLost()) {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+      if (setRelativePosition && !box.querySelector(':scope > .ui-field__fx')) {
+        box.style.position = '';
+      }
     },
   };
 }

@@ -12,6 +12,25 @@ import LeftToolsBar from '@/components/LeftToolsBar';
 import { DEFAULT_FORUM_THEME, isValidForumTheme } from '@/lib/forum-themes';
 import { isSettingsPanelOwner } from '@/lib/owner-settings';
 import type { DevToolId } from '@/lib/devtools/types';
+import CatalogView from '@/components/CatalogView';
+import LanguagesView from '@/components/LanguagesView';
+import LabView from '@/components/LabView';
+import ForumView from '@/components/ForumView';
+import StacksView from '@/components/StacksView';
+import ReadinessView from '@/components/ReadinessView';
+import SitesView from '@/components/SitesView';
+import DailyChallengeView from '@/components/DailyChallengeView';
+import PomodoroFocusView from '@/components/PomodoroFocusView';
+import NotesView from '@/components/NotesView';
+import CompareModal from '@/components/CompareModal';
+import AuthModal from '@/components/AuthModal';
+import UserSettingsModal from '@/components/UserSettingsModal';
+import {
+  AddToStackModal,
+  ItemDetailModal,
+  ItemEditorModal,
+  ManifestImportModal,
+} from '@/components/Modals';
 import type { ItemEditorPayload } from '@/components/Modals';
 
 const ViewFallback = () => (
@@ -20,27 +39,10 @@ const ViewFallback = () => (
   </div>
 );
 
-const CatalogView = dynamic(() => import('@/components/CatalogView'), { ssr: false, loading: ViewFallback });
-const LanguagesView = dynamic(() => import('@/components/LanguagesView'), { ssr: false, loading: ViewFallback });
-const LabView = dynamic(() => import('@/components/LabView'), { ssr: false, loading: ViewFallback });
-const ForumView = dynamic(() => import('@/components/ForumView'), { ssr: false, loading: ViewFallback });
-const StacksView = dynamic(() => import('@/components/StacksView'), { ssr: false, loading: ViewFallback });
-const ReadinessView = dynamic(() => import('@/components/ReadinessView'), { ssr: false, loading: ViewFallback });
-const SitesView = dynamic(() => import('@/components/SitesView'), { ssr: false, loading: ViewFallback });
 const AiMentorView = dynamic(() => import('@/components/AiMentorView'), { ssr: false, loading: ViewFallback });
 const CareerRoadmapView = dynamic(() => import('@/components/CareerRoadmapView'), { ssr: false, loading: ViewFallback });
-const DailyChallengeView = dynamic(() => import('@/components/DailyChallengeView'), { ssr: false, loading: ViewFallback });
-const PomodoroFocusView = dynamic(() => import('@/components/PomodoroFocusView'), { ssr: false, loading: ViewFallback });
 const DevToolsView = dynamic(() => import('@/components/DevToolsView'), { ssr: false, loading: ViewFallback });
-const NotesView = dynamic(() => import('@/components/NotesView'), { ssr: false, loading: ViewFallback });
 const OwnerSettingsView = dynamic(() => import('@/components/OwnerSettingsView'), { ssr: false, loading: ViewFallback });
-const CompareModal = dynamic(() => import('@/components/CompareModal'), { ssr: false });
-const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false });
-const UserSettingsModal = dynamic(() => import('@/components/UserSettingsModal'), { ssr: false });
-const AddToStackModal = dynamic(() => import('@/components/Modals').then((m) => m.AddToStackModal), { ssr: false });
-const ItemDetailModal = dynamic(() => import('@/components/Modals').then((m) => m.ItemDetailModal), { ssr: false });
-const ItemEditorModal = dynamic(() => import('@/components/Modals').then((m) => m.ItemEditorModal), { ssr: false });
-const ManifestImportModal = dynamic(() => import('@/components/Modals').then((m) => m.ManifestImportModal), { ssr: false });
 import {
   createStudyNote,
   DEFAULT_RETENTION_STATE,

@@ -95,7 +95,7 @@ export default function AuthModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-200/80 dark:border-white/[0.1] bg-white/95 dark:bg-[#161a29]/95 backdrop-blur-2xl px-6 sm:px-7 py-5 shadow-2xl"
+        className="w-full max-w-md max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl border border-slate-200/80 dark:border-white/[0.1] bg-white/95 dark:bg-[#161a29]/95 backdrop-blur-2xl px-6 sm:px-7 py-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.06] pb-3.5 mb-4">

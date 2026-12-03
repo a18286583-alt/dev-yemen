@@ -245,6 +245,12 @@ export default function WaveInputField({
     isPassword && (showStrengthBar ?? (rules && rules.length > 0))
   );
 
+  const hasMessageArea = Boolean(visibleMsg || (rules && rules.length > 0));
+  const describedBy =
+    [rules && rules.length > 0 ? rulesId : '', hasMessageArea ? msgId : '']
+      .filter(Boolean)
+      .join(' ') || undefined;
+
   return (
     <div
       ref={rootRef}
@@ -290,9 +296,7 @@ export default function WaveInputField({
           maxLength={maxLength}
           value={value}
           placeholder={placeholder}
-          aria-describedby={
-            [rules && rules.length > 0 ? rulesId : '', msgId].filter(Boolean).join(' ') || undefined
-          }
+          aria-describedby={describedBy}
           onChange={(e) => {
             onChange(e.target.value);
             updatePupilLook(e.currentTarget);
@@ -375,7 +379,7 @@ export default function WaveInputField({
         <p className="mt-1.5 mr-1 text-[11px] text-slate-500 dark:text-[#8690ab]">{helperText}</p>
       )}
 
-      {(visibleMsg || (rules && rules.length > 0)) && (
+      {hasMessageArea && (
         <p id={msgId} className="ui-field__msg" data-on={String(Boolean(visibleMsg))} aria-live="polite">
           {visibleMsg}
         </p>

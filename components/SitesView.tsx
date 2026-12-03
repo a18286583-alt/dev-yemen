@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { triggerWaveFromEvent } from '@/components/WaveRipple';
 import {
@@ -142,37 +142,6 @@ export default function SitesView({
   const [modalOpen, setModalOpen] = useState(false);
   const [previewSite, setPreviewSite] = useState<HelpfulSite | null>(null);
   const [siteNoteText, setSiteNoteText] = useState('');
-
-  // One-shot glass shimmer state (plays ONLY at click moment)
-  const [cardShimmer, setCardShimmer] = useState<{ id: string; nonce: number } | null>(null);
-  const [previewShimmerNonce, setPreviewShimmerNonce] = useState(0);
-  const [previewShimmerActive, setPreviewShimmerActive] = useState(false);
-  const cardTimerRef = useRef<number | null>(null);
-  const previewTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (cardTimerRef.current) window.clearTimeout(cardTimerRef.current);
-      if (previewTimerRef.current) window.clearTimeout(previewTimerRef.current);
-    };
-  }, []);
-
-  const triggerCardShimmer = (id: string) => {
-    if (cardTimerRef.current) window.clearTimeout(cardTimerRef.current);
-    setCardShimmer((prev) => ({ id, nonce: (prev?.nonce || 0) + 1 }));
-    cardTimerRef.current = window.setTimeout(() => {
-      setCardShimmer(null);
-    }, 780);
-  };
-
-  const triggerPreviewShimmer = () => {
-    if (previewTimerRef.current) window.clearTimeout(previewTimerRef.current);
-    setPreviewShimmerNonce((n) => n + 1);
-    setPreviewShimmerActive(true);
-    previewTimerRef.current = window.setTimeout(() => {
-      setPreviewShimmerActive(false);
-    }, 780);
-  };
 
   // Add site form state (owner only)
   const [name, setName] = useState('');
@@ -418,7 +387,6 @@ export default function SitesView({
             const Icon = getCategoryIcon(site.category);
             const isBookmarked = bookmarkedIds.includes(site.id);
             const href = safeExternalUrl(site.url);
-            const isCardShimmering = cardShimmer?.id === site.id;
 
             return (
               <motion.article
@@ -428,14 +396,6 @@ export default function SitesView({
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="relative overflow-hidden min-w-0 flex flex-col rounded-[14px] sm:rounded-[28px] border border-slate-200/90 dark:border-white/[0.07] bg-white dark:bg-[#1c2030] p-1.5 sm:p-4 shadow-sm hover:shadow-xl hover:border-sky-400/50 dark:hover:border-[#8c94ff]/40 transition-shadow"
               >
-                {isCardShimmering && (
-                  <span
-                    key={cardShimmer.nonce}
-                    className="glass-shimmer-overlay"
-                    aria-hidden="true"
-                  />
-                )}
-
                 {/* Top Inner Visual Box — tap to open full-content view with two-tone animated gradient */}
                 <div
                   onClick={() => setPreviewSite(site)}
@@ -576,14 +536,6 @@ export default function SitesView({
                 data-wave-container="true"
                 className="relative overflow-hidden rounded-[28px] bg-white/90 dark:bg-[#131726]/88 backdrop-blur-xl p-4"
               >
-                {previewShimmerActive && (
-                  <span
-                    key={previewShimmerNonce}
-                    className="glass-shimmer-overlay"
-                    aria-hidden="true"
-                  />
-                )}
-
                 <div
                   className="relative h-40 w-full rounded-[20px] dual-tone-animated-bg p-4 flex flex-col justify-between text-white shadow-inner overflow-hidden"
                 >

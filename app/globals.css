@@ -617,11 +617,11 @@
   --ui-text: #18181b;
   --ui-muted: #71717a;
   --ui-line: #cbd5e1;
-  --ui-fill: #ececee;
-  --ui-fill-f: #e0e0e3;
-  --ui-ink: #18181b;
-  --ui-hi: #ffffff;
-  --ui-lo: #a1a1aa;
+  --ui-fill: #eef2ff;
+  --ui-fill-f: #e0e7ff;
+  --ui-ink: #4f46e5;
+  --ui-hi: #818cf8;
+  --ui-lo: #94a3b8;
   --ui-ok: #16a34a;
   --ui-warn: #d97706;
   --ui-bad: #dc2626;
@@ -639,12 +639,12 @@
   --ui-card: #161a29;
   --ui-text: #f4f4f5;
   --ui-muted: #8d94ad;
-  --ui-line: #3a3f54;
+  --ui-line: #3e4560;
   --ui-fill: #24293d;
   --ui-fill-f: #2e344d;
   --ui-ink: #ffffff;
-  --ui-hi: #ffffff;
-  --ui-lo: #000000;
+  --ui-hi: #c7d2fe;
+  --ui-lo: #020617;
   --ui-ok: #5fd38d;
   --ui-warn: #f5b84a;
   --ui-bad: #ff7b7b;
@@ -674,6 +674,9 @@
 
 .ui-field__fx {
   position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
   pointer-events: none;
   z-index: 0;
 }

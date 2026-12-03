@@ -346,7 +346,7 @@ export default function UserSettingsModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 sm:px-7 py-5">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 sm:px-7 py-5">
           {tab === 'profile' && (
             <form onSubmit={handleProfileSubmit} className="space-y-4 text-xs">
               {/* Avatar + Camera / Upload */}
